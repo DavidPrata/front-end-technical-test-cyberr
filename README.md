@@ -1,36 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rick and Morty Characters App
 
-## Getting Started
+A responsive front-end application built with Next.js, TypeScript, Tailwind CSS, Hero UI, and Apollo Client that fetches and displays paginated data from the Rick and Morty GraphQL API.
 
-First, run the development server:
+## 🚀 Features
 
+- **Search Interface**: Debounced search bar to filter characters by name
+- **Paginated Table**: Responsive character table with pagination controls
+- **Detail Drawer**: Side drawer showing detailed character information
+- **Responsive Design**: Optimized for mobile, tablet, and desktop views
+- **Type Safety**: Full TypeScript implementation with proper type definitions
+- **Modern UI**: Clean, minimalist design using Tailwind CSS and Hero UI components
+
+## 🛠 Tech Stack
+
+- **Framework**: Next.js 15.5.3
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS 4.0
+- **UI Components**: Hero UI (Headless UI + Heroicons)
+- **GraphQL Client**: Apollo Client
+- **API**: Rick and Morty GraphQL API
+
+## 📦 Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd front-end-technical-test-cyberr
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Start the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## 🏗 Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── layout.tsx          # Root layout with Apollo Provider
+│   ├── page.tsx            # Main page component
+│   └── globals.css         # Global styles
+├── components/
+│   ├── SearchBar.tsx       # Search input component
+│   ├── CharacterTable.tsx  # Character list/table component
+│   └── CharacterDetailDrawer.tsx # Character detail drawer
+├── graphql/
+│   └── queries.ts          # GraphQL queries
+├── hooks/
+│   └── useDebounce.ts      # Custom debounce hook
+├── lib/
+│   ├── apollo-client.ts    # Apollo Client configuration
+│   └── apollo-provider.tsx # Apollo Provider wrapper
+└── types/
+    └── rick-and-morty.ts   # TypeScript type definitions
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎯 Key Components
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### SearchBar
+- Debounced input to limit API calls
+- Real-time search functionality
+- Clean, accessible design
 
-## Deploy on Vercel
+### CharacterTable
+- Responsive table (desktop) and card layout (mobile)
+- Pagination controls with previous/next buttons
+- Status indicators with color coding
+- Click-to-view details functionality
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### CharacterDetailDrawer
+- Slide-in drawer from the right side
+- Comprehensive character information display
+- Episode list with scrollable content
+- Responsive design for all screen sizes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔧 API Integration
+
+The app connects to the Rick and Morty GraphQL API at `https://rickandmortyapi.com/graphql` and uses the following queries:
+
+- `GET_CHARACTERS`: Fetches paginated character data with optional filtering
+- `GET_CHARACTER_BY_ID`: Fetches detailed character information
+
+## 📱 Responsive Design
+
+The application is fully responsive with:
+
+- **Mobile (< 640px)**: Card-based layout with stacked information
+- **Tablet (640px - 1024px)**: Optimized table layout
+- **Desktop (> 1024px)**: Full table layout with all columns visible
+
+## 🎨 Design Decisions
+
+1. **Color Scheme**: Used Tailwind's default color palette with status-specific colors (green for alive, red for dead, gray for unknown)
+
+2. **Typography**: Leveraged Next.js Geist font family for modern, readable text
+
+3. **Spacing**: Consistent spacing using Tailwind's spacing scale
+
+4. **Accessibility**: Proper ARIA labels, keyboard navigation, and screen reader support
+
+5. **Performance**: Debounced search, efficient pagination, and optimized image loading
+
+## 🚀 Available Scripts
+
+- `npm run dev`: Start development server
+- `npm run build`: Build for production
+- `npm run start`: Start production server
+- `npm run lint`: Run ESLint
+
+## 📋 Assumptions & Decisions
+
+1. **Search Behavior**: Search resets pagination to page 1 for better UX
+2. **Error Handling**: Graceful error display with user-friendly messages
+3. **Loading States**: Spinner animation during data fetching
+4. **Empty States**: Clear messaging when no characters are found
+5. **Episode Display**: Limited to first 10 episodes in drawer to prevent overflow
+6. **Image Optimization**: Used Next.js Image component for optimized loading
+7. **Type Safety**: Comprehensive TypeScript types for all API responses
+
+## 🔮 Future Enhancements
+
+- Character filtering by status, species, gender
+- Favorites functionality with local storage
+- Character comparison feature
+- Advanced search with multiple filters
+- Dark mode toggle
+- Character statistics and analytics
+
+## 📄 License
+
+This project is part of a technical assessment and is for demonstration purposes.
